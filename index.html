@@ -307,7 +307,7 @@ function guess(){
     cell("Duration",DUR[g.dur],g.dur==target.dur),
     cell("Chemical class",g.cls,g.cls==target.cls),
     cell("Mechanism",g.mech,g.mech==target.mech));
-  rows.push([g.ef==target.ef,g.hl==target.hl,g.sz==target.sz,g.ad==target.ad,g.dur==target.dur,g.cls==target.cls,g.mech==target.mech].map(b=>b?"🟩":"⬛").join(""));
+  rows.push([g.ef==target.ef,g.hl==target.hl,g.sz==target.sz,g.ad==target.ad,g.dur==target.dur,g.cls==target.cls,g.mech==target.mech].map(b=>b?"🟩":"\u2B1B\uFE0F").join(""));
   [...r.children].forEach((c,i)=>c.style.animationDelay=i*80+"ms");$("board").prepend(r);$("in").value="";upd();sugg();
   if(g!=target&&["ef","hl","sz","ad","dur","cls","mech"].every(k=>g[k]==target[k])){const o=$("oxmsg"),k=target.ox;o.textContent=`Hint: ${k} oxygen atom${k==1?"":"s"}`;o.style.display="block"}
   if(g==target){r.classList.add("win");confetti();over=true;say(`🎉 Correct! It was <b>${target.name}</b>, found in ${guesses.length} guess${guesses.length>1?"es":""}.`)}
